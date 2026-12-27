@@ -1,0 +1,18 @@
+project:
+  name: Plant Leaf Disease Classification
+  dataset: PlantVillage color
+  number_of_classes: 38
+  dataset_source: https://huggingface.co/datasets/mohanty/PlantVillage
+split:
+  method: stratified
+  proposed_ratios:
+    train: 0.70
+    validation: 0.15
+    test: 0.15
+  status: proposed_not_yet_verified
+evaluation:
+  primary_metrics: [accuracy, precision_macro, recall_macro, f1_macro]
+  additional: [confusion_matrix, training_time, inference_time]
+models: [custom_cnn, resnet50, vit]
+reproducibility:
+  seed: 42
